@@ -100,6 +100,7 @@ export GPG_TTY="$(tty)"
 export GPG_TTY=/dev/pts/0
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/usr/bin:$PATH"
+export PATH="/usr/sbin:$PATH"
 export PATH="$HOME/.pixi/bin:$PATH"
 export PATH=$PATH:~/go/bin
 export ENABLE_MOJO_STACK_TRACE_ON_ERROR=1
