@@ -1,0 +1,78 @@
+#
+# FreeBSD ~/.shrc: Almquist shell (Ash) startup run commands (rc) file 
+#
+# This file is invoked for interactive use and
+# the environment variable ENV is set to this file.
+#
+# See also sh(1), environ(7).
+#
+# File permissions: rwxr-xr-x
+#
+# umask	022
+
+# Builtin vi(1) command line editor in sh(1),
+# e.g. ESC to go into visual mode.
+# set -o vi
+
+# Search path for cd
+# CDPATH=:$HOME
+
+# Set terminal prompt: ``username@hostname:directory $ '' 
+PS1="\[\e[1;32m\]\u\[\e[32m\]@\h:\[\e[34m\]\w \[\e[0m\]| "
+
+# Source Definitions
+export PATH=$PATH:/usr/libexec
+export PATH="/home/rc/.local/bin:$PATH"
+export CARGO_TARGET_DIR=/tmp/cargo-installR81R31
+
+# Alias Definitions
+# cd
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../../'
+alias .....='cd ../../../../'
+alias ......='cd ../../../../../'
+alias .......='cd ../../../../../../'
+
+alias j=jobs   
+alias h='fc -l'
+alias l='ls -lG'
+alias ls='ls -G' 
+alias m="$PAGER"
+alias g='egrep -i'
+alias ll='ls -laFoG'
+alias history='fc -l' 
+alias emacs='GDK_SCALE=2 emacs'
+alias portgraph='/usr/local/bin/portgraph'
+alias gvim='env GDK_SCALE=2 GDK_DPI_SCALE=2 gvim'
+
+# Extra aliases
+# alias cp='cp -ip'
+# alias mv='mv -i'
+# alias rm='rm -i'
+
+# KDE Plasma
+alias driver='sudo kldload i915kms'
+alias kde='. ~/.xinitrc'
+
+# Virtual Machines (VMs)
+alias vm_drivers='sudo kldload pf nmdm vmm if_tap if_bridge'
+alias vm_net='sudo virsh net-start default'
+alias vm='sudo GDK_DPI_SCALE=2.5 virt-manager'
+
+# Handbook
+alias handbook='w3m /usr/local/share/doc/freebsd/en/books/handbook/book.html'
+alias handbook-gui='xdg-open /usr/local/share/doc/freebsd/en/books/handbook/book.html'
+
+# # csh like history on arrow up and down
+bind ^[[A ed-search-prev-history
+bind ^[[B ed-search-next-history
+
+# # Ctrl+right arrow: Go to the next word
+# # Ctrl+left arrow: Go to the previous word
+bind "\\e[1;5C" em-next-word
+bind "\\e[1;5D" ed-prev-word
+
+# Fix home/del for mobaxterm
+bind ^[[5~ ed-move-to-beg
+bind ^[[6~ ed-move-to-end
